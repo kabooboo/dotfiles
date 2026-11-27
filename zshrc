@@ -10,8 +10,7 @@ source $ZSH/oh-my-zsh.sh
 # auto-complete stuff (cached; `rm ~/.cache/zsh-completions.zsh` to refresh)
 _zcomp=$HOME/.cache/zsh-completions.zsh
 if [[ ! -s $_zcomp || -n $_zcomp(#qN.md+7) ]]; then
-  { yak completion zsh
-    uv generate-shell-completion zsh
+  { uv generate-shell-completion zsh
     uvx --generate-shell-completion zsh
     fzf --zsh
     kubectl completion zsh
@@ -39,7 +38,7 @@ alias d=docker
 alias copy=pbcopy
 alias git-checkout='git branch | grep -v "^\*" | fzf --height=20% --reverse --info=inline | xargs git checkout'
 alias mi='mise run'
-alias claude="claude --model claude-opus-5"
+alias claude="claude --model claude-opus-5-5-anthropic"
 
 # functions
 yoink() {
